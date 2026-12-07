@@ -1,19 +1,49 @@
 import Image from "next/image";
 import { clients } from "@/data/clients";
 
-export default function ClientCarousel() {
-  const half = Math.ceil(clients.length / 2);
-  const firstRow = clients.slice(0, half);
-  const secondRow = clients.slice(half);
+// showFeatured (home): las marcas con featured: true salen en grande encima
+// y el carrusel muestra solo el resto. Sin él (about): carrusel con todas.
+export default function ClientCarousel({ showFeatured = false }) {
+  const featured = showFeatured ? clients.filter((c) => c.featured) : [];
+  const rest = showFeatured ? clients.filter((c) => !c.featured) : clients;
+  const half = Math.ceil(rest.length / 2);
+  const firstRow = rest.slice(0, half);
+  const secondRow = rest.slice(half);
 
   return (
     <section className="w-full py-16 bg-black overflow-hidden flex flex-col">
       {/* Cabecera del Carrusel */}
       <div className="px-6 lg:px-16 max-w-7xl mx-auto w-full mb-2">
+        {showFeatured && (
+          <span className="block text-center text-xs uppercase tracking-widest text-neutral-400 font-semibold">
+            CLIENTES
+          </span>
+        )}
         <h2 className="text-[1.4rem] text-center lg:text-3xl font-bold text-white tracking-tight mt-1">
           CLIENTES QUE HAN CONFIADO EN PROMETHEUS VISUALS
         </h2>
       </div>
+
+      {featured.length > 0 && (
+        <ul className="mx-auto mt-8 mb-6 grid w-full max-w-5xl grid-cols-3 gap-3 px-6 md:gap-6 lg:px-16">
+          {featured.map((client) => (
+            <li key={client.file}
+              className="relative aspect-square overflow-hidden rounded-2xl border border-white/10 bg-white/[0.04] transition-colors duration-300 hover:border-white/25 md:aspect-[4/3]"
+            >
+              {/* Los logos traen mucho margen dentro de la imagen: se amplían */}
+              <div className="relative h-full w-full scale-150">
+                <Image
+                  src={`/logos/${client.file}.webp`}
+                  alt={client.alt}
+                  fill
+                  sizes="(max-width: 768px) 30vw, 300px"
+                  className={`object-contain ${client.dark ? "invert brightness-125" : "brightness-125"}`}
+                />
+              </div>
+            </li>
+          ))}
+        </ul>
+      )}
 
       {/* Contenedor de las filas */}
       <div className="w-full flex flex-col gap-6 relative overflow-hidden select-none">
