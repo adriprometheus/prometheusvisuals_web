@@ -1,7 +1,7 @@
 // featured: true → marca destacada en la home (tarjeta grande encima del
 // carrusel). Pon 2 o 3; el resto sale en el carrusel.
 export const clients = [
-  { file: "Benditas_cookies_bc_logo", alt: "Logo Benditas Cookies" },
+  { file: "Benditas_cookies_logo_2026", alt: "Logo Benditas Cookies" },
   { file: "Generali_logo", alt: "Logo Generali", featured: true },
   { file: "Iceberg_logo", alt: "Logo Iceberg" },
   { file: "Jardins_Llevant_logo", alt: "Logo Jardins Llevant" },
