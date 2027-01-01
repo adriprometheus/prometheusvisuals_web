@@ -2,6 +2,8 @@ import Image from "next/image";
 import { clients } from "@/data/clients";
 
 export default function ClientCarousel() {
+  const half = Math.ceil(clients.length / 2);
+
   return (
     <section className="w-full py-16 bg-black overflow-hidden flex flex-col">
       {/* Cabecera del Carrusel */}
@@ -14,21 +16,31 @@ export default function ClientCarousel() {
         </h2>
       </div>
 
-      {/* Fila en movimiento: dos bloques idénticos y pegados. El padding
-          derecho de cada bloque es igual al gap, para que el bucle no salte. */}
-      <div className="flex shrink-0 w-max select-none animate-marquee hover:[animation-play-state:paused] will-change-transform">
-        {[false, true].map((isCopy) => (
-          <ul key={String(isCopy)}
-            aria-hidden={isCopy || undefined}
-            className="flex shrink-0 gap-3 pr-3 md:gap-6 md:pr-6"
-          >
-            {clients.map((client) => (
-              <LogoCard key={client.file} client={client} />
-            ))}
-          </ul>
-        ))}
+      {/* Dos filas en movimiento, cada una hacia un lado */}
+      <div className="flex flex-col gap-3 md:gap-6">
+        <LogoRow clients={clients.slice(0, half)} animation="animate-marquee" />
+        <LogoRow clients={clients.slice(half)} animation="animate-marquee-reverse" />
       </div>
     </section>
+  );
+}
+
+// Dos bloques idénticos y pegados. El padding derecho de cada bloque es igual
+// al gap, para que el bucle no salte.
+function LogoRow({ clients, animation }) {
+  return (
+    <div className={`flex shrink-0 w-max select-none hover:[animation-play-state:paused] will-change-transform ${animation}`}>
+      {[false, true].map((isCopy) => (
+        <ul key={String(isCopy)}
+          aria-hidden={isCopy || undefined}
+          className="flex shrink-0 gap-3 pr-3 md:gap-6 md:pr-6"
+        >
+          {clients.map((client) => (
+            <LogoCard key={client.file} client={client} />
+          ))}
+        </ul>
+      ))}
+    </div>
   );
 }
 
