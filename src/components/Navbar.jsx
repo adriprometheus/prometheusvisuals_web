@@ -19,7 +19,6 @@ export default function Navbar() {
   const pathname = usePathname();
   const isHome = pathname === "/";
 
-    const visibleLinks = LINKS.filter((link) => link.href !== pathname);
   const mostrarFondoScrolled = !isHome || isScrolled;
 
   useEffect(() => {
@@ -46,6 +45,15 @@ export default function Navbar() {
 
   return (
     <header className="fixed top-0 left-0 z-100 w-full px-4 pt-4 sm:px-8 sm:pt-6">
+      {/* Capa invisible: al tocar fuera del menú, se cierra (y el toque no
+          pulsa por accidente lo que haya debajo) */}
+      {open && (
+        <div
+          aria-hidden="true"
+          className="fixed inset-0 lg:hidden"
+          onClick={() => setOpen(false)}
+        />
+      )}
       <nav
         data-navbar
         className={`
@@ -72,6 +80,7 @@ export default function Navbar() {
       >
         <Link
           href="/"
+          onClick={() => setOpen(false)}
           className="relative z-10 shrink-0 text-xl font-bold tracking-widest sm:text-2xl text-secnd hover:opacity-80 transition-opacity"
         >
           PROMETHEUS
@@ -109,20 +118,30 @@ export default function Navbar() {
             }
           `}
         >
-          {visibleLinks.map((link) => (
-            <li
-              key={link.href}
-              className="nav-link relative z-20 text-sm sm:text-base"
-            >
-              <Link
-                href={link.href}
-                onClick={() => setOpen(false)}
-                className="block py-2 px-1 hover:text-secnd/80 transition-colors"
+          {LINKS.map((link) => {
+            const isCurrent = link.href === pathname;
+            return (
+              // La página actual sale destacada en el menú desplegable; en
+              // escritorio no se muestra.
+              <li
+                key={link.href}
+                className={`nav-link relative z-20 text-sm sm:text-base ${isCurrent ? "lg:hidden" : ""}`}
               >
-                {link.label}
-              </Link>
-            </li>
-          ))}
+                <Link
+                  href={link.href}
+                  aria-current={isCurrent ? "page" : undefined}
+                  onClick={() => setOpen(false)}
+                  className={`block py-2 transition-colors ${
+                    isCurrent
+                      ? "rounded-full bg-secnd px-5 font-bold text-main"
+                      : "px-1 hover:text-secnd/80"
+                  }`}
+                >
+                  {link.label}
+                </Link>
+              </li>
+            );
+          })}
         </ul>
       </nav>
     </header>

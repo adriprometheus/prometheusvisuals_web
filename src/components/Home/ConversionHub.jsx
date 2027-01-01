@@ -26,7 +26,7 @@ export default function ConversionHub() {
               <a href={site.whatsapp}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-3 text-xs text-neutral-300 hover:text-white transition-colors"
+                className="flex items-center justify-center gap-3 text-xs text-neutral-300 hover:text-white transition-colors"
               >
                 <span className="w-8 h-8 rounded-full bg-neutral-900 border border-white/5 flex items-center justify-center text-xs">
                   <WhatsAppIcon className="w-4 h-4 fill-[#25D366]" />
@@ -36,7 +36,7 @@ export default function ConversionHub() {
               <a href={site.instagram}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-3 text-xs text-neutral-300 hover:text-white transition-colors"
+                className="flex items-center justify-center gap-3 text-xs text-neutral-300 hover:text-white transition-colors"
               >
                 <span className="w-8 h-8 rounded-full bg-neutral-900 border border-white/5 flex items-center justify-center text-xs">
                   <InstagramIcon gradientId="igGlowHub" filled className="w-4 h-4" />

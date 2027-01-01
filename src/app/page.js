@@ -19,7 +19,7 @@ export default function HomePage() {
 
       {/* SECCIONES MODULARES */}
       <ServicesMenu />
-      <ClientCarousel showFeatured />
+      <ClientCarousel />
       <Pricing />
       <InteractiveGallery />
       <ConversionHub />

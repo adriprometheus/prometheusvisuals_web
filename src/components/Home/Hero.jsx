@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import ScrollToSection from "@/components/ScrollToSection";
 
@@ -8,17 +8,25 @@ export default function Hero() {
   const sectionRef = useRef(null);
   const containerRef = useRef(null);
 
-  // El vídeo arranca solo gracias a autoPlay (en el HTML del servidor). Esto
-  // es solo un refuerzo para iPhone: se para el vídeo de la otra versión
-  // (móvil/escritorio) para que no le quite ancho de banda, y si Safari no
-  // ha arrancado el visible (p. ej. en modo de bajo consumo), se vuelve a
-  // intentar al primer toque o scroll.
+  // El iPhone bloquea el autoplay en modo de bajo consumo, aunque el vídeo
+  // no tenga sonido. En ese caso se pone encima el mismo vídeo como <img>:
+  // Safari anima los MP4 usados como imagen sin pedir permiso.
+  const [blocked, setBlocked] = useState(false);
+  const animatedImageReady = useRef(false);
+
+  // El vídeo arranca solo gracias a autoPlay (en el HTML del servidor). Aquí
+  // se para el de la otra versión (móvil/escritorio) para que no le quite
+  // ancho de banda y se detecta si el navegador ha bloqueado el visible.
   useEffect(() => {
     const videos = [...sectionRef.current.querySelectorAll("video")];
     const sync = () => {
       for (const v of videos) {
         if (v.offsetParent !== null) {
-          v.play().catch(() => {});
+          v.play()
+            .then(() => setBlocked(false))
+            .catch((error) => {
+              if (error.name === "NotAllowedError") setBlocked(true);
+            });
         } else {
           v.pause();
           v.preload = "none";
@@ -31,15 +39,17 @@ export default function Hero() {
     const onResize = () => requestAnimationFrame(sync);
     window.addEventListener("resize", onResize);
 
-    const events = ["touchstart", "click", "scroll"];
-    const onInteract = () => {
-      sync();
-      events.forEach((e) => window.removeEventListener(e, onInteract));
+    // Un toque da permiso para reproducir: se reintenta si sigue parado.
+    const onTap = () => {
+      const stopped = videos.some((v) => v.offsetParent !== null && v.paused);
+      if (stopped && !animatedImageReady.current) sync();
     };
-    events.forEach((e) => window.addEventListener(e, onInteract, { passive: true }));
+    window.addEventListener("touchend", onTap, { passive: true });
+    window.addEventListener("click", onTap);
     return () => {
       window.removeEventListener("resize", onResize);
-      events.forEach((e) => window.removeEventListener(e, onInteract));
+      window.removeEventListener("touchend", onTap);
+      window.removeEventListener("click", onTap);
     };
   }, []);
 
@@ -86,6 +96,7 @@ export default function Hero() {
               loop
               playsInline
               fetchPriority="high"
+              poster="/videos/hero-poster.jpg"
               className="h-full w-full object-cover"
             >
               {/* MP4 (H.264) primero: pesa la mitad y el iPhone lo decodifica
@@ -134,6 +145,7 @@ export default function Hero() {
               loop
               playsInline
               fetchPriority="high"
+              poster="/videos/hero-poster.jpg"
               className="h-full w-full object-cover"
             >
               {/* MP4 (H.264) primero: pesa la mitad y el iPhone lo decodifica
@@ -141,6 +153,21 @@ export default function Hero() {
               <source src="/videos/fallback/Home-Main-Vid.mp4" type="video/mp4" />
               <source src="/videos/Home-Main-Vid.webm" type="video/webm" />
             </video>
+            {blocked && (
+              // eslint-disable-next-line @next/next/no-img-element -- es un vídeo, next/image no lo admite
+              <img
+                src="/videos/fallback/Home-Main-Vid-lite.mp4"
+                alt=""
+                className="absolute inset-0 h-full w-full object-cover"
+                onLoad={() => {
+                  animatedImageReady.current = true;
+                }}
+                // Otros navegadores no admiten MP4 como imagen: queda la foto.
+                onError={(e) => {
+                  e.currentTarget.hidden = true;
+                }}
+              />
+            )}
           </div>
         </div>
 

@@ -5,7 +5,7 @@ import { site } from "@/lib/site";
 export default function Footer() {
   return (
     <footer className="flex flex-col items-center bg-main">
-      <div className="my-8 mb-12 flex h-[6vh] w-[min(20vw,220px)] items-center justify-around gap-6">
+      <div className="my-8 mb-12 flex h-[6vh] w-full items-center justify-center gap-8">
         <a aria-label="Visita nuestra página de Instagram"
           href={site.instagram}
           target="_blank"
