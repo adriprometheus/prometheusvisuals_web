@@ -57,7 +57,7 @@ export default function Navbar() {
       <nav
         data-navbar
         className={`
-          mx-auto max-w-5xl w-full h-16 sm:h-20 flex items-center justify-between 
+          mx-auto max-w-5xl xl:max-w-6xl w-full h-16 sm:h-20 flex items-center justify-between 
           rounded-full px-6 sm:px-10 shadow-2xl pointer-events-auto
           transition-all duration-500 ease-in-out
                     ${
@@ -107,7 +107,7 @@ export default function Navbar() {
           className={`
             flex gap-6 items-center
             /* Escritorio */
-            lg:z-10 lg:static lg:h-auto lg:w-auto lg:translate-y-0 lg:opacity-100 lg:flex-row lg:bg-transparent lg:p-0 lg:pointer-events-auto
+            lg:gap-3 xl:gap-5 lg:z-10 lg:static lg:h-auto lg:w-auto lg:translate-y-0 lg:opacity-100 lg:flex-row lg:bg-transparent lg:p-0 lg:pointer-events-auto
             /* Móvil */
             fixed left-4 right-4 top-24 z-100 flex-col justify-center
             bg-main/95 rounded-3xl p-8 transition-all duration-300 ease-out
@@ -121,11 +121,9 @@ export default function Navbar() {
           {LINKS.map((link) => {
             const isCurrent = link.href === pathname;
             return (
-              // La página actual sale destacada en el menú desplegable; en
-              // escritorio no se muestra.
               <li
                 key={link.href}
-                className={`nav-link relative z-20 text-sm sm:text-base ${isCurrent ? "lg:hidden" : ""}`}
+                className={`relative z-20 whitespace-nowrap text-sm sm:text-base lg:text-sm xl:text-base ${isCurrent ? "" : "nav-link"}`}
               >
                 <Link
                   href={link.href}
@@ -133,7 +131,7 @@ export default function Navbar() {
                   onClick={() => setOpen(false)}
                   className={`block py-2 transition-colors ${
                     isCurrent
-                      ? "rounded-full bg-secnd px-5 font-bold text-main"
+                      ? "rounded-full bg-secnd px-5 lg:px-4 font-bold text-main"
                       : "px-1 hover:text-secnd/80"
                   }`}
                 >
