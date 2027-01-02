@@ -3,9 +3,9 @@ import ScrollToSection from "@/components/ScrollToSection";
 import { plans } from "@/data/plans";
 
 const accentStyles = {
-  orange: {
-    card: "bg-gradient-to-b from-orange-950/60 to-neutral-900/80 border-orange-500/40 shadow-2xl shadow-orange-900/50 ring-1 ring-orange-500/20",
-    badge: "bg-orange-500",
+  blue: {
+    card: "bg-gradient-to-b from-blue-950/60 to-neutral-900/80 border-blue-500/40 shadow-2xl shadow-blue-900/50 ring-1 ring-blue-500/20",
+    badge: "bg-blue-500",
   },
   green: {
     card: "bg-gradient-to-b from-green-950/60 to-neutral-900/80 border-green-500/40 shadow-2xl shadow-green-900/50 ring-1 ring-green-500/20",

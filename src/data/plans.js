@@ -2,7 +2,7 @@ export const plans = [
   {
     name: "PACK VISUAL",
     target: "Objetivo: Mejora Estética",
-    accent: "orange",
+    accent: "blue",
     badge: false,
     features: [
       "Sesiones de grabación y fotografía profesional",
